@@ -1,32 +1,63 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creator Tools — Andy Lyon</title><meta name="description" content="Andy Lyon's browser creator tools: photo fix, panorama, palette, texture baking, terrain sculpting and 3D scene references.">
+<title>Creator Tools — Andy Lyon</title><meta name="description" content="Andy Lyon's browser creator tools: 360 tours, skyboxes, sprite sheets, book covers, audio loops, glyph atlases, normal maps, photo fix, panorama, palette, texture baking and terrain sculpting.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0d1512;color:#eef5ef}
-header{padding:22px 16px 10px;max-width:1080px;margin:auto}h1{margin:0;font-size:clamp(28px,7vw,46px);letter-spacing:-.02em}
-.sub{color:#b9cdc0;line-height:1.45;margin:8px 0 14px;max-width:680px}
-.controls{position:sticky;top:0;background:rgba(13,21,18,.94);backdrop-filter:blur(8px);padding:10px 0;z-index:5}
-input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #355244;background:#16241d;color:#fff;font-size:16px}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}button{border:1px solid #3c5c4a;background:#182a21;color:#dcebe0;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:14px}
-button.on{background:#d9f99d;color:#17240f;border-color:#d9f99d;font-weight:700}
-main{max-width:1080px;margin:auto;padding:8px 16px 34px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.card{background:#16241d;border:1px solid #2b4536;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:10/7;object-fit:cover;display:block;background:#223}
-.body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
-.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#bef264;font-weight:700}
-h2{margin:0;font-size:20px}.desc{margin:0;color:#c4d6ca;line-height:1.42;font-size:14.5px}
-.io{margin:0;font-size:13.5px;line-height:1.5;color:#a9bfae}.io b{color:#eef5ef}
-.links{margin-top:auto;padding-top:8px;display:flex;gap:14px}.links a{color:#d9f99d;font-weight:700;text-decoration:none}.links a:last-child{color:#9fd8ff}
-.empty{display:none;color:#b9cdc0;padding:24px 4px}footer{max-width:1080px;margin:auto;padding:0 16px 30px;color:#8fa698;font-size:13px}
-footer a{color:#bef264}@media(max-width:560px){.grid{grid-template-columns:1fr}header{padding-top:16px}}
+:root{--bg:#050911;--panel:rgba(8,22,40,.88);--cy:#00f0ff;--or:#ffaa00;--tx:#dff7ff;--mut:#8fb8c9;--line:rgba(0,240,255,.32);--clip:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Rajdhani,system-ui,sans-serif;background:var(--bg);color:var(--tx);
+background-image:linear-gradient(rgba(0,240,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.055) 1px,transparent 1px);background-size:36px 36px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 4px)}
+header{padding:26px 16px 8px;max-width:1120px;margin:auto}
+.kicker{font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:.34em;color:var(--or);text-transform:uppercase}
+h1{margin:4px 0 0;font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(30px,7vw,50px);letter-spacing:.06em;color:#fff;text-shadow:0 0 22px rgba(0,240,255,.45)}
+h1 b{color:var(--cy)}h1 i{color:var(--or);font-style:normal}
+.sub{color:var(--mut);line-height:1.45;margin:10px 0 14px;max-width:720px;font-size:17px}
+.controls{position:sticky;top:0;background:rgba(5,9,17,.92);backdrop-filter:blur(8px);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+input{width:100%;padding:11px 14px;border:1px solid var(--line);background:rgba(2,10,20,.9);color:#fff;font:600 16px Rajdhani,sans-serif;clip-path:var(--clip)}
+input:focus{outline:1px solid var(--cy)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+button{border:1px solid var(--line);background:rgba(0,240,255,.07);color:var(--tx);padding:6px 13px;cursor:pointer;font:700 14px Rajdhani,sans-serif;letter-spacing:.05em;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+button:hover{border-color:var(--cy)}
+button.on{background:var(--cy);color:#03222b;border-color:var(--cy)}
+#count{font-family:"Share Tech Mono",monospace;font-size:11px;letter-spacing:.22em;color:var(--cy);margin:12px 2px 0;text-transform:uppercase}
+main{max-width:1120px;margin:auto;padding:14px 16px 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);clip-path:var(--clip);overflow:hidden;display:flex;flex-direction:column}
+.card:hover{border-color:rgba(0,240,255,.75);box-shadow:0 0 18px rgba(0,240,255,.16)}
+.card img{width:100%;aspect-ratio:10/7;object-fit:cover;display:block;background:#0a1a2e;border-bottom:1px solid var(--line)}
+.body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
+.tag{font-family:"Share Tech Mono",monospace;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--or)}
+h2{margin:0;font-family:Orbitron,sans-serif;font-size:17px;letter-spacing:.05em;color:#fff}
+.desc{margin:0;color:#b9d9e6;line-height:1.42;font-size:15.5px}
+.io{margin:0;font-size:14px;line-height:1.55;color:var(--mut)}
+.io b{font-family:"Share Tech Mono",monospace;font-size:10px;letter-spacing:.18em;color:var(--cy);text-transform:uppercase}
+.links{margin-top:auto;padding-top:9px;display:flex;gap:8px}
+.links a{flex:1;text-align:center;padding:8px 6px;font-weight:700;text-decoration:none;letter-spacing:.04em;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.links a:first-child{background:rgba(255,170,0,.16);border:1px solid rgba(255,170,0,.65);color:var(--or)}
+.links a:first-child:hover{background:rgba(255,170,0,.3)}
+.links a:last-child{border:1px solid var(--line);color:var(--cy)}
+.links a:last-child:hover{background:rgba(0,240,255,.16)}
+.empty{display:none;color:var(--mut);padding:24px 4px;font-family:"Share Tech Mono",monospace}
+footer{max-width:1120px;margin:auto;padding:0 16px 34px;color:var(--mut);font-size:14px}
+footer a{color:var(--cy)}
+@media(max-width:560px){.grid{grid-template-columns:1fr}header{padding-top:18px}}
 </style></head><body>
-<header><h1>Creator Tools</h1><p class="sub">Andy's art-pipeline tools that run in the browser — fix a photo, pull its colors, bake it into a texture, sculpt terrain, or grab a scene reference. Nothing to install; most work happens on your device.</p>
-<div class="controls"><input id="q" type="search" placeholder="Search tools… (try: normal map, PNG, carousel)" aria-label="Search tools">
-<div class="chips" id="chips"></div></div></header>
-<main><div class="grid" id="grid"></div><p class="empty" id="empty">No tools match — clear the search or pick another category.</p></main>
+<header><div class="kicker">SiOV // Vessel Ops — Art Pipeline</div>
+<h1>CREATOR <b>TOOLS</b> <i>//</i></h1>
+<p class="sub">Andy's art-pipeline tools that run in the browser — build a 360 tour, bake a skybox or a texture, slice a sprite sheet, loop audio, or pull colors from a photo. Nothing to install; most work happens on your device.</p>
+<div class="controls"><input id="q" type="search" placeholder="Search tools… (try: normal map, PNG, carousel, loop)" aria-label="Search tools">
+<div class="chips" id="chips"></div><p id="count"></p></div></header>
+<main><div class="grid" id="grid"></div><p class="empty" id="empty">NO TOOLS MATCH — CLEAR THE SEARCH OR PICK ANOTHER CATEGORY.</p></main>
 <footer>Part of <a href="https://sabertoothlyon.github.io/portfolio/">Andy Lyon's portfolio</a> · Every repo: <a href="https://sabertoothlyon.github.io/launcher/">Launcher</a></footer>
 <script>
 const IMG="https://sabertoothlyon.github.io/portfolio/images/";
 const TOOLS=[
+{name:"Skybox Maker",slug:"skybox-maker",cat:"3D",img:"skybox-maker.svg",desc:"Turn a panorama or photo into an equirectangular Three.js skybox — level the horizon, place the sun, or generate a gradient sky.",inn:"A panorama or photo, or gradient settings",out:"Equirect skybox image or cubemap ZIP"},
+{name:"Sprite Sheet Studio",slug:"sprite-sheet-studio",cat:"Animation",img:"sprite-sheet-studio.svg",desc:"Pack images or video frames into a trimmed sprite atlas with an animation preview, so a walk cycle is ready for the engine.",inn:"Sprite frames (images or video)",out:"Sprite atlas PNG + TexturePacker JSON"},
+{name:"Audio Loop Maker",slug:"audio-loop-maker",cat:"Audio",img:"audio-loop-maker.svg",desc:"Drag loop points on the waveform, crossfade the seam, and preview a truly seamless loop — or generate a pad, rain, ocean swell or pure tone.",inn:"An audio file, or a generated ambience",out:"Seamless loop WAV"},
+{name:"Font / Glyph Atlas",slug:"glyph-atlas",cat:"Type",img:"glyph-atlas.svg",desc:"Bake a signed-distance-field glyph atlas for WebGL text — ASCII, Hawaiian ʻokina and kahakō, symbols or a custom charset — with an SDF-threshold preview.",inn:"A font and a character set",out:"SDF atlas PNG + JSON metrics"},
+{name:"Normal Map Painter",slug:"normal-map-painter",cat:"3D",img:"normal-map-painter.svg",desc:"Paint height bumps over a photo with raise, lower, smooth and flatten brushes, light them on a sphere or plane, and export the normal map. Texture Baker's hand-painted companion.",inn:"A photo plus brush strokes",out:"Normal map PNG (OpenGL or DirectX Y) + height map"},
 {name:"Texture Baker",slug:"texture-baker",cat:"3D",img:"texture-baker.svg",desc:"Turn any photo into a seamless tileable texture with a lit sphere preview.",inn:"A photo (rock, bark, fabric…)",out:"Albedo, normal, roughness & AO/cavity PNGs up to 2048"},
 {name:"Heightmap Sculptor",slug:"heightmap-sculptor",cat:"Terrain",img:"heightmap-sculptor.svg",desc:"Paint terrain with raise, lower, smooth and flatten brushes, or generate islands, valleys and mountains from noise — with a live 3D preview and water level.",inn:"Brush strokes or a noise preset",out:"True 16-bit PNG heightmap or OBJ mesh"},
 {name:"Palette Extractor",slug:"palette-extractor",cat:"Color",img:"palette-extractor.svg",desc:"Pull a color palette out of any photo — median-cut + k-means, harmonies and WCAG contrast pairs.",inn:"A photo or image",out:"CSS variables, theme JSON, Tailwind config or PNG strip"},
@@ -36,12 +67,12 @@ const TOOLS=[
 {name:"Windward Oʻahu Flora",slug:"windward-oahu-flora",cat:"Scene",img:"windward-oahu-flora.jpg",desc:"Low-poly 3D showcase of windward Oʻahu plants and animals; hover any species to inspect it.",inn:"Browse the scene",out:"Species reference for low-poly scene building"},
 {name:"Prehistoric Showcase",slug:"lowpoly-prehistoric",cat:"3D",img:"lowpoly-prehistoric.jpg",desc:"Eight prehistoric animals in flat low-poly and realistic render modes, with idle life.",inn:"Hover or click an animal",out:"3D form and render-mode reference"},
 ];
-const grid=document.getElementById('grid'),q=document.getElementById('q'),empty=document.getElementById('empty');
+const grid=document.getElementById('grid'),q=document.getElementById('q'),empty=document.getElementById('empty'),count=document.getElementById('count');
 let cat='All';
 for(const t of TOOLS){
  const el=document.createElement('article');el.className='card';el.dataset.cat=t.cat;
  el.dataset.hay=(t.name+' '+t.cat+' '+t.desc+' '+t.inn+' '+t.out).toLowerCase();
- el.innerHTML=`<img loading="lazy" alt="${t.name} preview" src="${IMG}${t.img}"><div class="body"><span class="tag">${t.cat}</span><h2>${t.name}</h2><p class="desc">${t.desc}</p><p class="io"><b>In:</b> ${t.inn}<br><b>Out:</b> ${t.out}</p><p class="links"><a href="https://sabertoothlyon.github.io/${t.slug}/">Open tool ↗</a><a href="https://github.com/sabertoothlyon/${t.slug}">Repo ↗</a></p></div>`;
+ el.innerHTML=`<img loading="lazy" alt="${t.name} preview" src="${IMG}${t.img}"><div class="body"><span class="tag">${t.cat}</span><h2>${t.name}</h2><p class="desc">${t.desc}</p><p class="io"><b>In</b> ${t.inn}<br><b>Out</b> ${t.out}</p><p class="links"><a href="https://sabertoothlyon.github.io/${t.slug}/">Open tool ↗</a><a href="https://github.com/sabertoothlyon/${t.slug}">Repo ↗</a></p></div>`;
  grid.appendChild(el);
 }
 const cats=['All',...new Set(TOOLS.map(t=>t.cat))];
@@ -50,6 +81,7 @@ for(const c of cats){const b=document.createElement('button');b.textContent=c;if
  b.onclick=()=>{cat=c;[...chips.children].forEach(x=>x.classList.toggle('on',x===b));apply()};chips.appendChild(b)}
 function apply(){const s=q.value.trim().toLowerCase();let n=0;
  for(const el of grid.children){const show=(cat==='All'||el.dataset.cat===cat)&&(!s||el.dataset.hay.includes(s));el.style.display=show?'':'none';if(show)n++}
- empty.style.display=n?'none':'block'}
-q.addEventListener('input',apply);
+ empty.style.display=n?'none':'block';
+ count.textContent=n+' / '+TOOLS.length+' tools online'}
+q.addEventListener('input',apply);apply();
 </script></body></html>
